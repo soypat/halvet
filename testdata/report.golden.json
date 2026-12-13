@@ -1,0 +1,115 @@
+{
+	"version": 1,
+	"module": "github.com/soypat/lneto",
+	"rules": "0000000000000000000000000000000000000000000000000000000000000000",
+	"packages": [
+		{
+			"dir": ".",
+			"path": "github.com/soypat/lneto",
+			"applies": [
+				"all"
+			]
+		},
+		{
+			"dir": "newdir",
+			"path": "github.com/soypat/lneto/newdir"
+		},
+		{
+			"dir": "tcp",
+			"path": "github.com/soypat/lneto/tcp",
+			"applies": [
+				"abstract",
+				"all"
+			]
+		}
+	],
+	"exceptions": [
+		{
+			"dir": "tcp",
+			"file": "tcp/definitions.go",
+			"target": "StringExchange",
+			"grants": [
+				{
+					"kind": "pkg",
+					"pkg": "unsafe"
+				}
+			],
+			"hash": "9f86d081884c7d659a2feaa0c55ad015",
+			"uses": [
+				{
+					"item": {
+						"kind": "sym",
+						"pkg": "unsafe",
+						"name": "SliceData"
+					},
+					"count": 1
+				},
+				{
+					"item": {
+						"kind": "sym",
+						"pkg": "unsafe",
+						"name": "String"
+					},
+					"count": 1
+				}
+			],
+			"reach": [
+				{
+					"dir": "tcp",
+					"file": "tcp/conn.go",
+					"decl": "Conn.String"
+				}
+			]
+		}
+	],
+	"findings": [
+		{
+			"kind": "uncovered",
+			"dir": "newdir",
+			"pos": {
+				"file": "newdir/a.go",
+				"line": 1,
+				"col": 1
+			}
+		},
+		{
+			"kind": "banned",
+			"dir": "tcp",
+			"decl": "Conn.Dial",
+			"pos": {
+				"file": "tcp/conn.go",
+				"line": 40,
+				"col": 2
+			},
+			"item": {
+				"kind": "sym",
+				"pkg": "os",
+				"name": "Getenv"
+			},
+			"rule": "abstract",
+			"apply": "abstract"
+		},
+		{
+			"kind": "exception_stale",
+			"dir": "tcp",
+			"decl": "StringExchange",
+			"pos": {
+				"file": "tcp/definitions.go",
+				"line": 110,
+				"col": 1
+			},
+			"want": "9f86d081884c7d659a2feaa0c55ad015",
+			"got": "00000000000000000000000000000000"
+		}
+	],
+	"errors": [
+		{
+			"pos": {
+				"file": "udp/bad.go",
+				"line": 3,
+				"col": 7
+			},
+			"msg": "expected ';', found x"
+		}
+	]
+}

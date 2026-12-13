@@ -1,0 +1,1 @@
+Neither Go nor assembly.
